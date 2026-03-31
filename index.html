@@ -287,7 +287,46 @@ void loop() {
 }
 </pre>
 </div>
+<!-- CODE 9 -->
+<h3>Humidity + Soil Moisture Sensor</h3>
+<div class="code-box">
+<button onclick="copyCode(this)">Copy</button>
+<pre>
+#include &lt;DHT.h&gt;
 
+#define DHTPIN 2
+#define DHTTYPE DHT11
+#define SOIL_PIN A0
+
+DHT dht(DHTPIN, DHTTYPE);
+
+void setup() {
+    Serial.begin(9600);
+    dht.begin();
+}
+
+void loop() {
+    float humidity = dht.readHumidity();
+    int soilValue = analogRead(SOIL_PIN);
+
+    Serial.print("Humidity: ");
+    Serial.print(humidity);
+    Serial.println("%");
+
+    Serial.print("Soil Moisture Value: ");
+    Serial.println(soilValue);
+
+    // Optional condition
+    if (soilValue < 500) {
+        Serial.println("Soil is Wet");
+    } else {
+        Serial.println("Soil is Dry");
+    }
+
+    delay(2000);
+}
+</pre>
+</div>
 <script>
 function copyCode(btn) {
     const code = btn.nextElementSibling.innerText;
