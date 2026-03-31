@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Arduino Code Portfolio</title>
+    <style>
+        body {
+            background-color: #0f172a;
+            color: #e2e8f0;
+            font-family: monospace;
+            padding: 20px;
+        }
+        h1 {
+            color: #22c55e;
+            text-align: center;
+        }
+        h2 {
+            color: #38bdf8;
+            margin-top: 30px;
+        }
+        h3 {
+            color: #facc15;
+        }
+        .code-box {
+            background-color: #1e293b;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            position: relative;
+        }
+        pre {
+            margin: 0;
+            overflow-x: auto;
+        }
+        button {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #38bdf8;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        .section {
+            border-left: 4px solid #22c55e;
+            padding-left: 10px;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>🚀 Arduino Code Portfolio</h1>
+
+<!-- BASICS -->
+<div class="section">
+<h2>💡 Basic Projects</h2>
+
+<h3>LED Blink Test</h3>
+<div class="code-box">
+<button onclick="copyCode(this)">Copy</button>
+<pre>
+void setup() {
+    pinMode(11, OUTPUT);
+}
+
+void loop() {
+    digitalWrite(11, HIGH);
+    delay(2000);
+    digitalWrite(11, LOW);
+    delay(2000);
+}
+</pre>
+</div>
+
+<h3>Traffic Light Simulation</h3>
+<div class="code-box">
+<button onclick="copyCode(this)">Copy</button>
+<pre>
+void setup() {
+    pinMode(11, OUTPUT); // green
+    pinMode(10, OUTPUT); // yellow
+    pinMode(9, OUTPUT);  // red
+}
+
+void loop() {
+    digitalWrite(11, HIGH);
+    delay(6000);
+    digitalWrite(11, LOW);
+    delay(2000);
+
+    digitalWrite(10, HIGH);
+    delay(4000);
+    digitalWrite(10, LOW);
+    delay(2000);
+
+    digitalWrite(9, HIGH);
+    delay(2000);
+    digitalWrite(9, LOW);
+    delay(2000);
+}
+</pre>
+</div>
+</div>
+
+<!-- SENSORS -->
+<div class="section">
+<h2>🔍 Sensor Projects</h2>
+
+<h3>IR Sensor Motion Detection</h3>
+<div class="code-box">
+<button onclick="copyCode(this)">Copy</button>
+<pre>
+int IRSensor = 9;
+int LED = 13;
+
+void setup() {
+    Serial.begin(115200);
+    pinMode(IRSensor, INPUT);
+    pinMode(LED, OUTPUT);
+}
+
+void loop() {
+    int sensorStatus = digitalRead(IRSensor);
+
+    if (sensorStatus == 1) {
+        digitalWrite(LED, LOW);
+        Serial.println("Motion Ended!");
+    } else {
+        digitalWrite(LED, HIGH);
+        Serial.println("Motion Detected!");
+    }
+
+    delay(2000);
+}
+</pre>
+</div>
+
+<h3>Ultrasonic Sensor Distance Measurement</h3>
+<div class="code-box">
+<button onclick="copyCode(this)">Copy</button>
+<pre>
+const int trigPin = 4;
+const int echoPin = 5;
+
+float duration, distance;
+
+void setup() {
+    pinMode(trigPin, OUTPUT);
+    pinMode(echoPin, INPUT);
+    Serial.begin(9600);
+}
+
+void loop() {
+    digitalWrite(trigPin, LOW);
+    delayMicroseconds(2);
+
+    digitalWrite(trigPin, HIGH);
+    delayMicroseconds(10);
+    digitalWrite(trigPin, LOW);
+
+    duration = pulseIn(echoPin, HIGH);
+    distance = duration * 0.034 / 2;
+
+    Serial.print("Distance: ");
+    Serial.println(distance);
+
+    delay(1000);
+}
+</pre>
+</div>
+
+<h3>Analog Sensor LED Brightness Control</h3>
+<div class="code-box">
+<button onclick="copyCode(this)">Copy</button>
+<pre>
+#define ledPin 6
+#define sensorPin A0
+
+void setup() {
+    Serial.begin(9600);
+    pinMode(ledPin, OUTPUT);
+}
+
+void loop() {
+    int sensorValue = analogRead(sensorPin);
+    int outputValue = map(sensorValue, 0, 1023, 255, 0);
+
+    analogWrite(ledPin, outputValue);
+    Serial.println(outputValue);
+
+    delay(500);
+}
+</pre>
+</div>
+
+<h3>DHT11 Temperature & Humidity Sensor</h3>
+<div class="code-box">
+<button onclick="copyCode(this)">Copy</button>
+<pre>
+#include &lt;DHT.h&gt;
+
+#define DHTPIN 2
+#define DHTTYPE DHT11
+
+DHT dht(DHTPIN, DHTTYPE);
+
+void setup() {
+    Serial.begin(9600);
+    dht.begin();
+}
+
+void loop() {
+    float temp = dht.readTemperature();
+    float hum = dht.readHumidity();
+
+    Serial.print("Temp: ");
+    Serial.println(temp);
+
+    Serial.print("Humidity: ");
+    Serial.println(hum);
+
+    delay(1000);
+}
+</pre>
+</div>
+
+</div>
+
+<!-- MOTORS -->
+<div class="section">
+<h2>⚙️ Motor Project</h2>
+
+<h3>Servo Motor Control</h3>
+<div class="code-box">
+<button onclick="copyCode(this)">Copy</button>
+<pre>
+#include &lt;Servo.h&gt;
+
+Servo myservo;
+
+void setup() {
+    myservo.attach(8);
+}
+
+void loop() {
+    myservo.write(0);
+    delay(1000);
+
+    myservo.write(90);
+    delay(1000);
+
+    myservo.write(180);
+    delay(1000);
+}
+</pre>
+</div>
+
+</div>
+
+<script>
+function copyCode(btn) {
+    const code = btn.nextElementSibling.innerText;
+    navigator.clipboard.writeText(code);
+    btn.innerText = "Copied!";
+    setTimeout(() => btn.innerText = "Copy", 2000);
+}
+</script>
+
+</body>
+</html>
