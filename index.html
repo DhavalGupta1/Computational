@@ -257,6 +257,36 @@ void loop() {
 </div>
 
 </div>
+<!-- CODE 8 -->
+<h3>Servo Control Using Serial Input</h3>
+<div class="code-box">
+<button onclick="copyCode(this)">Copy</button>
+<pre>
+#include &lt;Servo.h&gt;
+
+Servo myservo;
+
+void setup() {
+    Serial.begin(9600);
+    myservo.attach(8);
+    Serial.println("Enter angle (0-180):");
+}
+
+void loop() {
+    if (Serial.available() > 0) {
+        int angle = Serial.parseInt();
+
+        if (angle >= 0 && angle <= 180) {
+            myservo.write(angle);
+            Serial.print("Moved to: ");
+            Serial.println(angle);
+        } else {
+            Serial.println("Invalid angle! Enter 0-180.");
+        }
+    }
+}
+</pre>
+</div>
 
 <script>
 function copyCode(btn) {
